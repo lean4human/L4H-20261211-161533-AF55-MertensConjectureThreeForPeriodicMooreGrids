@@ -24,6 +24,30 @@
           "value": "这一猜想问的是，固定维数与邻域范围后，周期网格上存在稳定匹配的概率是否随总顶点数按同一底数指数衰减，并且在所有边长同时增大时具有统一的乘法上下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-dimensional range-one case is evaluated separately in Equation Thirteen. At the cutoff, the displacement count still holds. Both parities and equality at the threshold are included.",
+        "correspondence": {
+          "conclusion": "The solvability probability is between positive multiples of one decreasing exponential in the total vertex count, uniformly over all side vectors admitted by the threshold.",
+          "correspondence": "Rank bijections encode strict orders, involutions with fixed points encode partial matchings, and counting solvable profiles gives the probability. Positive two-sided constants expand the paper’s big Theta statement.",
+          "definitions": "Sections Two and Three supply acceptable pairs, strict preferences, singles, blocking, independent random ordering, periodic coordinates, and the Moore neighborhood. The target realizes each object using finite types.",
+          "hypotheses": "The dimension and range satisfy the positivity and disjunction in the text following Equation Thirteen. The side cutoff preserves the stated neighbor count. The threshold is chosen after dimension and range.",
+          "reviewer": "site-review-XnVJo7PO5mmtsXEfPr7I8SJ-GzHB12D7B4kSXzZE7Ow",
+          "scope": "The paper leaves joint side growth implicit. The frozen registration explicitly uses a common minimum-side threshold with uniform constants and unrestricted aspect ratio. Figure Seven illustrates squares.",
+          "source_statement": "Conjecture Three and Equation Fifteen on page seven of the second arXiv version ask for one exponential scale for the probability of a stable matching on periodic grids."
+        },
+        "dependencies": "The source interpretation uses Sections Two and Three, including the grid subsection. The Lean target imports Mathlib and uses finite coordinate arithmetic, equivalences, involutions and counting.",
+        "domains": "Vertices are finite tuples of cyclic coordinates. Dimension, range, sides and threshold are natural numbers. Base, probability and multiplier constants are real numbers.",
+        "evidence": {
+          "audit_sha256": "adc2a68a1cfae594d15643ad624b240df8c47271879235d9c8f2481e8656252c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aee0f117fae2c9ecb3415acb5a5effe56b62e5a6ca6514e75625ab3c668ca7ee"
+        },
+        "nonvacuity": "Admissible side vectors exist for any proposed threshold. Each actual neighbor set has a complete finite ranking, and a maximal matching can be made stable by putting each matched partner first.",
+        "preparer": "site-publication-70c59e57fc5bce7dc7e5b309c39e419c40d1c46b",
+        "reviewer": "site-review-XnVJo7PO5mmtsXEfPr7I8SJ-GzHB12D7B4kSXzZE7Ow",
+        "source_sha256": "7eee5ec6eb55bc933d141086d5f01b62c0c4710c78734723177e4926ce4292f5",
+        "target_digest": "b010215bec3dca06505c119ca679f1f945caa924e85e5dd4ef48f572179c04ea"
+      },
       "source": {
         "authors": [
           "Stephan Mertens"
@@ -34,7 +58,7 @@
         "revision": "70c59e57fc5bce7dc7e5b309c39e419c40d1c46b",
         "sha256": "7eee5ec6eb55bc933d141086d5f01b62c0c4710c78734723177e4926ce4292f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b010215bec3dca06505c119ca679f1f945caa924e85e5dd4ef48f572179c04ea"
     }
   }
