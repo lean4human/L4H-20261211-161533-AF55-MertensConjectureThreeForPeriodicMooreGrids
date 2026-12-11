@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one with range greater than one and range one with dimension greater than one are both included.",
+      "clause": "grid-parameters",
+      "conclusion": "Every admissible dimension and range must satisfy the asymptotic claim with witnesses for that pair.",
+      "definitions": "The dimension counts cyclic factors and the neighborhood range bounds each coordinate distance.",
+      "dependencies": "The disjunctive guard follows the transition after Equation Thirteen and has no auxiliary conjecture as a premise.",
+      "hypotheses": "The first two guards enforce positivity, and the disjunction requires at least one parameter greater than one.",
+      "nonvacuity": "For example, the pair comprising dimension one and range two satisfies these guards.",
+      "quantifiers": "The leading universal binders range over natural dimensions and ranges before any witnesses are chosen.",
+      "scope_and_credit": "The parameter scope is from Mertens’s Conjecture Three. Equation Thirteen treats the excluded pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last representatives of one cyclic factor can be adjacent across its seam. The unequal-vertices guard removes loops.",
+      "clause": "periodic-graph",
+      "conclusion": "Distinct vertices are adjacent exactly when every cyclic coordinate distance is at most the range.",
+      "definitions": "The smaller of the absolute representative gap and its wraparound complement is the cyclic distance.",
+      "dependencies": "Equations Ten through Twelve give the periodic graph and its neighbor count. Lean uses finite representatives and natural arithmetic.",
+      "hypotheses": "Each side is at least twice the positive range plus one, so the signed displacements are distinct.",
+      "nonvacuity": "Changing one coordinate by one gives an edge since sides are nonempty and the range is positive.",
+      "quantifiers": "For each admitted side vector, vertices have one coordinate in each finite cyclic factor and adjacency tests all coordinates.",
+      "scope_and_credit": "Mertens defines the grid as a product of cyclic sets, with general side sizes, in the grid subsection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equality in the cutoff, all signed displacements remain distinct and the all-zero displacement is removed once.",
+      "clause": "uniform-rankings",
+      "conclusion": "The factorial of the degree counts orderings at one vertex. Independent uniform sampling gives each full profile the same probability.",
+      "definitions": "The adjacency subtype restricts the domain of a rank bijection. Its ordered finite codomain makes the ranking strict and complete.",
+      "dependencies": "The degree comes from Equation Twelve. The start of Section Three and the text following Equation Twelve describe the sampling.",
+      "hypotheses": "The side cutoff makes signed displacements distinct in each factor and yields the same degree at every vertex.",
+      "nonvacuity": "Each neighbor set has the same size as the set of ranks, so each factor and the profile space are populated.",
+      "quantifiers": "A ranking profile chooses one complete ordering for each labeled vertex over that vertex’s actual neighbor set.",
+      "scope_and_credit": "Mertens’s independent random ordering of all neighbors yields the uniform finite model used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two adjacent singles block. When only one is single, the matched endpoint must also strictly improve.",
+      "clause": "partial-matching-and-stability",
+      "conclusion": "Stability forbids simultaneous strict improvement by the two endpoints, treating every neighbor as better than remaining single.",
+      "definitions": "The involution uses fixed points for singles and two-cycles for matched edges. Smaller rank indices mean higher preference.",
+      "dependencies": "Section Two gives blocking pairs and explains why a vertex places itself last. The encoding uses those conventions directly.",
+      "hypotheses": "Nonfixed partners must be adjacent. A proposed blocker must be an unused pair, with adjacency required by the two preference tests.",
+      "nonvacuity": "A maximal matching has independent singles. Ranking each assigned partner first then yields a successful profile.",
+      "quantifiers": "A profile succeeds if some partner map satisfies the matching conditions and every candidate blocking pair fails.",
+      "scope_and_credit": "The solvability event is for Mertens’s ordinary stable matchings. The larger family of stable permutations is background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A profile contributes once even when it admits multiple stable matchings. Odd and even totals both use the same counting rule.",
+      "clause": "probability-and-volume",
+      "conclusion": "The quotient is the probability of existence of at least one stable matching in the independent uniform model.",
+      "definitions": "The numerator counts successful labeled profiles and the denominator counts all profiles as the factorial of the degree raised to the vertex count.",
+      "dependencies": "Section Three gives the distribution. Equations Ten and Twelve and Figures Six and Seven identify the volume and degree.",
+      "hypotheses": "Finite cyclic factors and finite rank sets give finite counts. The factorial denominator is strictly positive.",
+      "nonvacuity": "The admitted grid is nonempty, and the equality of neighbor size and rank count makes the sample space nonempty.",
+      "quantifiers": "For each side vector the vertex count is its product, and counting ranges over exactly the solvable ranking profiles.",
+      "scope_and_credit": "The side-dependent notation makes the uniformity of Mertens’s probability across grid shapes explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the threshold is admitted. The formula imposes no parity or aspect ratio condition.",
+      "clause": "common-side-threshold",
+      "conclusion": "The same witnesses apply to all side vectors admitted by the threshold, including arbitrary side proportions.",
+      "definitions": "A minimum side at least the threshold is equivalent to every side entry meeting the threshold.",
+      "dependencies": "Equation Fifteen supplies the exponential scale, and the frozen manuscript discloses the joint growth convention.",
+      "hypotheses": "The base lies strictly between zero and one, the multipliers are positive, and the threshold is at least twice the range plus one.",
+      "nonvacuity": "For any proposed threshold, the constant side vector at that threshold satisfies the universal side guard.",
+      "quantifiers": "The witnesses for the base, both multipliers and the threshold are chosen after dimension and range and before the universal side vector.",
+      "scope_and_credit": "Mertens leaves joint growth implicit. Uniformity under a minimum-side cutoff is the explicitly stated registration convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Threshold equality and both parities remain included. The exponent uses volume even for unequal side lengths.",
+      "clause": "two-sided-same-base-bound",
+      "conclusion": "The lower multiple is at most the probability and the probability is at most the upper multiple, giving both sides of big Theta.",
+      "definitions": "The exponent in both bounds is the total vertex count. The two positive multiples share one real base.",
+      "dependencies": "The clause uses the finite model and the documented interpretation of Equation Fifteen. The target assumes no transfer theorem.",
+      "hypotheses": "The bound inherits the parameter, positivity and side guards already stated in the target.",
+      "nonvacuity": "The admitted constant side vector witnesses a nonempty test case, and the positive constants make the lower bound substantive.",
+      "quantifiers": "Both inequalities hold for every vector that meets the earlier threshold, with witnesses fixed for the parameter pair.",
+      "scope_and_credit": "Equation Fifteen belongs to Mertens. The fixed Trureturing result proves the one-dimensional range-two specialization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aee0f117fae2c9ecb3415acb5a5effe56b62e5a6ca6514e75625ab3c668ca7ee",
+  "repository": "lean4human/L4H-20261211-161533-AF55-MertensConjectureThreeForPeriodicMooreGrids",
+  "reviewer_operation": "site-review-XnVJo7PO5mmtsXEfPr7I8SJ-GzHB12D7B4kSXzZE7Ow",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen clauses cover the admissible parameter pairs, periodic Moore adjacency, independent uniform strict rankings, stable partial matchings, solvable-profile probability, and the uniform two-sided exponential bounds in total vertex count. Equation Fifteen leaves joint growth implicit. The assumptions explicitly state the minimum-side threshold convention across shapes. Equation Thirteen handles the excluded pair. The pinned range-two result is background for this target.",
+  "source_digest": "7eee5ec6eb55bc933d141086d5f01b62c0c4710c78734723177e4926ce4292f5",
+  "target_id": "proposition"
+}
