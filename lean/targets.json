@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-161533-AF55-MertensConjectureThreeForPeriodicMooreGrids",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix positive integers $d$ and $r$ with $r>1$ or $d>1$. For side lengths $\\mathbf m=(m_1,\\ldots,m_d)$ with $m_i\\ge 2r+1$, take the periodic grid $\\prod_{i=1}^d\\mathbb Z/m_i\\mathbb Z$ with $n=\\prod_{i=1}^d m_i$ vertices. Two distinct vertices are neighbors if their cyclic distance in each coordinate is at most $r$. Each vertex independently chooses a uniformly random strict ranking of all its neighbors.\n\nA matching is a set of disjoint neighbor pairs and may leave vertices single. A vertex prefers every neighbor to being single. An unused neighbor pair blocks a matching if both endpoints strictly prefer each other to their current assignments. A matching is stable if it has no blocking pair. Write $P(\\mathbf m)$ for the probability that the rankings admit at least one stable matching.\n\nIs it true that for each such pair $(d,r)$ there are real numbers $q,c,C$ and an integer $L\\ge 2r+1$ with $0<q<1$ and $c,C>0$ such that every side vector with $\\min_{1\\le i\\le d}m_i\\ge L$ satisfies the following bounds?\n\n$$c q^{\\,n}\\le P(\\mathbf m)\\le C q^{\\,n},\\qquad n=\\prod_{i=1}^d m_i.$$",
+          "title": "Mertens’s conjecture on stable matchings in periodic grids",
+          "value": "The conjecture asks whether the probability of a stable matching on large periodic grids decays at one exponential rate for each fixed dimension and neighborhood range, with uniform multiplicative bounds as all side lengths grow."
+        },
+        "zh": {
+          "statement": "固定正整数 $d$ 和 $r$，其中 $r>1$ 或 $d>1$。对满足 $m_i\\ge 2r+1$ 的边长向量 $\\mathbf m=(m_1,\\ldots,m_d)$，取周期网格 $\\prod_{i=1}^d\\mathbb Z/m_i\\mathbb Z$。网格共有 $n=\\prod_{i=1}^d m_i$ 个顶点。两个不同的顶点相邻，当且仅当它们在每个坐标上的循环距离都不超过 $r$。每个顶点独立且等概率地选取其全部邻点的一个严格排序。\n\n匹配由两两不相交的相邻顶点对组成，允许有顶点未匹配。每个顶点都把任一邻点排在保持单身之前。若一对相邻顶点未在匹配中配对，且双方都严格偏好彼此胜过当前分配，则该对构成阻塞对。没有阻塞对的匹配称为稳定匹配。记 $P(\\mathbf m)$ 为随机偏好配置至少容许一个稳定匹配的概率。\n\n对每一组这样的 $(d,r)$，是否都存在实数 $q,c,C$ 和整数 $L\\ge 2r+1$，满足 $0<q<1$ 且 $c,C>0$，使得每一组满足 $\\min_{1\\le i\\le d}m_i\\ge L$ 的边长向量都满足下列两条界？\n\n$$c q^{\\,n}\\le P(\\mathbf m)\\le C q^{\\,n},\\qquad n=\\prod_{i=1}^d m_i.$$",
+          "title": "默滕斯关于周期网格上稳定匹配的猜想",
+          "value": "这一猜想问的是，固定维数与邻域范围后，周期网格上存在稳定匹配的概率是否随总顶点数按同一底数指数衰减，并且在所有边长同时增大时具有统一的乘法上下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephan Mertens"
+        ],
+        "locator": "Random Stable Matchings, Section Three, subsection Two, Conjecture Three, Equation Fifteen, page seven of the second arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Stephan Mertens posed the periodic-grid conjecture. The Trureturing development proves its one-dimensional range-two specialization for every cycle length at least seven, including both parities. The corresponding permanent Lean4Human record covers that specialization.",
+        "revision": "70c59e57fc5bce7dc7e5b309c39e419c40d1c46b",
+        "sha256": "7eee5ec6eb55bc933d141086d5f01b62c0c4710c78734723177e4926ce4292f5"
+      },
+      "state": "preparing",
+      "target_digest": "b010215bec3dca06505c119ca679f1f945caa924e85e5dd4ef48f572179c04ea"
+    }
+  }
 }
