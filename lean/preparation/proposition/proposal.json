@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix positive integers $d$ and $r$ with $r>1$ or $d>1$.",
+      "id": "grid-parameters",
+      "lean_fragment": "  ∀ d r : ℕ, 1 ≤ d → 1 ≤ r → (1 < r ∨ 1 < d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For side lengths $\\mathbf m=(m_1,\\ldots,m_d)$ with $m_i\\ge 2r+1$, take the periodic grid $\\prod_{i=1}^d\\mathbb Z/m_i\\mathbb Z$ with $n=\\prod_{i=1}^d m_i$ vertices. Two distinct vertices are neighbors if their cyclic distance in each coordinate is at most $r$.",
+      "id": "periodic-graph",
+      "lean_fragment": "          let Vertex : Type := (i : Fin d) → Fin (side i)\n          let adjacent : Vertex → Vertex → Prop := fun v w =>\n            v ≠ w ∧ ∀ i : Fin d,\n              let gap := max (v i).val (w i).val - min (v i).val (w i).val\n              min gap (side i - gap) ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every vertex has $M=(2r+1)^d-1$ neighbors in this side-length range. The sample space consists of the $(M!)^n$ labeled ranking profiles.",
+      "id": "uniform-rankings",
+      "lean_fragment": "          let degree : ℕ := (2 * r + 1) ^ d - 1\n          let Neighbor : Vertex → Type := fun v => {w : Vertex // adjacent v w}\n          let Profile : Type := (v : Vertex) → (Neighbor v ≃ Fin degree)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matching is a set of disjoint neighbor pairs and may leave vertices single. A vertex prefers every neighbor to being single. An unused neighbor pair blocks a matching if both endpoints strictly prefer each other to their current assignments. A matching is stable if it has no blocking pair.",
+      "id": "partial-matching-and-stability",
+      "lean_fragment": "          let prefers : Profile → (Vertex → Vertex) → Vertex → Vertex → Prop :=\n            fun ranking partner v w =>\n              ∃ hw : adjacent v w,\n                partner v = v ∨\n                  ∃ hp : adjacent v (partner v),\n                    (ranking v ⟨w, hw⟩).val < (ranking v ⟨partner v, hp⟩).val\n          let solvable : Profile → Prop := fun ranking =>\n            ∃ partner : Vertex → Vertex,\n              Function.Involutive partner ∧\n                (∀ v, partner v = v ∨ adjacent v (partner v)) ∧\n                (∀ v w, partner v ≠ w →\n                  ¬ (prefers ranking partner v w ∧ prefers ranking partner w v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every vertex has $M=(2r+1)^d-1$ neighbors in this side-length range. The sample space consists of the $(M!)^n$ labeled ranking profiles. Each profile that admits a stable matching contributes once to the numerator of $P(\\mathbf m)$.",
+      "id": "probability-and-volume",
+      "lean_fragment": "          let n : ℕ := Finset.prod (Finset.univ : Finset (Fin d)) side\n          let p : ℝ := (Nat.card {ranking : Profile // solvable ranking} : ℝ) /\n            (Nat.factorial degree : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for each such pair $(d,r)$ there are real numbers $q,c,C$ and an integer $L\\ge 2r+1$ with $0<q<1$ and $c,C>0$ such that every side vector with $\\min_{1\\le i\\le d}m_i\\ge L$ satisfies the following bounds?",
+      "id": "common-side-threshold",
+      "lean_fragment": "    ∃ (q c C : ℝ) (L : ℕ),\n      0 < q ∧ q < 1 ∧ 0 < c ∧ 0 < C ∧ 2 * r + 1 ≤ L ∧\n        ∀ side : Fin d → ℕ, (∀ i, L ≤ side i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$c q^{\\,n}\\le P(\\mathbf m)\\le C q^{\\,n},\\qquad n=\\prod_{i=1}^d m_i.$$",
+      "id": "two-sided-same-base-bound",
+      "lean_fragment": "          c * q ^ n ≤ p ∧ p ≤ C * q ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-70c59e57fc5bce7dc7e5b309c39e419c40d1c46b",
+  "reading": {
+    "en": {
+      "contribution": "The registration specifies the counting model and the convention for joint side growth. For each allowed dimension and range, it asks for common bounds across all shapes whose sides reach a common threshold.",
+      "credit": "Stephan Mertens posed the conjecture in Random Stable Matchings in 2005. Trureturing proved the one-dimensional range-two cycle case for every length from seven onward, with the same base in both parities.",
+      "motivation": "Mertens asked whether the chance of finding a stable matching on a large periodic grid decays exponentially in the number of vertices. The conjecture asks for lower and upper bounds with the same base.",
+      "statement": "Fix positive integers $d$ and $r$ with $r>1$ or $d>1$. For side lengths $\\mathbf m=(m_1,\\ldots,m_d)$ with $m_i\\ge 2r+1$, take the periodic grid $\\prod_{i=1}^d\\mathbb Z/m_i\\mathbb Z$ with $n=\\prod_{i=1}^d m_i$ vertices. Two distinct vertices are neighbors if their cyclic distance in each coordinate is at most $r$. Each vertex independently chooses a uniformly random strict ranking of all its neighbors.\n\nA matching is a set of disjoint neighbor pairs and may leave vertices single. A vertex prefers every neighbor to being single. An unused neighbor pair blocks a matching if both endpoints strictly prefer each other to their current assignments. A matching is stable if it has no blocking pair. Write $P(\\mathbf m)$ for the probability that the rankings admit at least one stable matching.\n\nIs it true that for each such pair $(d,r)$ there are real numbers $q,c,C$ and an integer $L\\ge 2r+1$ with $0<q<1$ and $c,C>0$ such that every side vector with $\\min_{1\\le i\\le d}m_i\\ge L$ satisfies the following bounds?\n\n$$c q^{\\,n}\\le P(\\mathbf m)\\le C q^{\\,n},\\qquad n=\\prod_{i=1}^d m_i.$$",
+      "title": "Mertens’s conjecture on stable matchings in periodic grids"
+    },
+    "zh": {
+      "contribution": "本登记明确偏好配置的计数模型和各边长共同增长的约定。固定任一允许的维数和邻域范围后，同一组界适用于每条边长都达到共同阈值的全部网格。",
+      "credit": "斯特凡·默滕斯于二〇〇五年在《Random Stable Matchings》中提出这一猜想。Trureturing 证明了一维范围二的环特例，覆盖环长至少为七的全部奇数环和偶数环，并使用同一个指数底数。",
+      "motivation": "默滕斯提出，周期网格上存在稳定匹配的概率是否随总顶点数按指数衰减。猜想要求上下界共用同一个底数，以刻画衰减速率。",
+      "statement": "固定正整数 $d$ 和 $r$，其中 $r>1$ 或 $d>1$。对满足 $m_i\\ge 2r+1$ 的边长向量 $\\mathbf m=(m_1,\\ldots,m_d)$，取周期网格 $\\prod_{i=1}^d\\mathbb Z/m_i\\mathbb Z$。网格共有 $n=\\prod_{i=1}^d m_i$ 个顶点。两个不同的顶点相邻，当且仅当它们在每个坐标上的循环距离都不超过 $r$。每个顶点独立且等概率地选取其全部邻点的一个严格排序。\n\n匹配由两两不相交的相邻顶点对组成，允许有顶点未匹配。每个顶点都把任一邻点排在保持单身之前。若一对相邻顶点未在匹配中配对，且双方都严格偏好彼此胜过当前分配，则该对构成阻塞对。没有阻塞对的匹配称为稳定匹配。记 $P(\\mathbf m)$ 为随机偏好配置至少容许一个稳定匹配的概率。\n\n对每一组这样的 $(d,r)$，是否都存在实数 $q,c,C$ 和整数 $L\\ge 2r+1$，满足 $0<q<1$ 且 $c,C>0$，使得每一组满足 $\\min_{1\\le i\\le d}m_i\\ge L$ 的边长向量都满足下列两条界？\n\n$$c q^{\\,n}\\le P(\\mathbf m)\\le C q^{\\,n},\\qquad n=\\prod_{i=1}^d m_i.$$",
+      "title": "默滕斯关于周期网格上稳定匹配的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-161533-AF55-MertensConjectureThreeForPeriodicMooreGrids",
+  "review_scope": {
+    "boundary_cases": "The one-dimensional range-one case is evaluated separately in Equation Thirteen. At the cutoff, the displacement count still holds. Both parities and equality at the threshold are included.",
+    "correspondence": {
+      "conclusion": "The solvability probability is between positive multiples of one decreasing exponential in the total vertex count, uniformly over all side vectors admitted by the threshold.",
+      "correspondence": "Rank bijections encode strict orders, involutions with fixed points encode partial matchings, and counting solvable profiles gives the probability. Positive two-sided constants expand the paper’s big Theta statement.",
+      "definitions": "Sections Two and Three supply acceptable pairs, strict preferences, singles, blocking, independent random ordering, periodic coordinates, and the Moore neighborhood. The target realizes each object using finite types.",
+      "hypotheses": "The dimension and range satisfy the positivity and disjunction in the text following Equation Thirteen. The side cutoff preserves the stated neighbor count. The threshold is chosen after dimension and range.",
+      "reviewer": "site-review-XnVJo7PO5mmtsXEfPr7I8SJ-GzHB12D7B4kSXzZE7Ow",
+      "scope": "The paper leaves joint side growth implicit. The frozen registration explicitly uses a common minimum-side threshold with uniform constants and unrestricted aspect ratio. Figure Seven illustrates squares.",
+      "source_statement": "Conjecture Three and Equation Fifteen on page seven of the second arXiv version ask for one exponential scale for the probability of a stable matching on periodic grids."
+    },
+    "dependencies": "The source interpretation uses Sections Two and Three, including the grid subsection. The Lean target imports Mathlib and uses finite coordinate arithmetic, equivalences, involutions and counting.",
+    "domains": "Vertices are finite tuples of cyclic coordinates. Dimension, range, sides and threshold are natural numbers. Base, probability and multiplier constants are real numbers.",
+    "nonvacuity": "Admissible side vectors exist for any proposed threshold. Each actual neighbor set has a complete finite ranking, and a maximal matching can be made stable by putting each matched partner first.",
+    "preparer": "site-publication-70c59e57fc5bce7dc7e5b309c39e419c40d1c46b",
+    "reviewer": "site-review-XnVJo7PO5mmtsXEfPr7I8SJ-GzHB12D7B4kSXzZE7Ow",
+    "source_sha256": "7eee5ec6eb55bc933d141086d5f01b62c0c4710c78734723177e4926ce4292f5",
+    "target_digest": "b010215bec3dca06505c119ca679f1f945caa924e85e5dd4ef48f572179c04ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephan Mertens"
+    ],
+    "locator": "Random Stable Matchings, Section Three, subsection Two, Conjecture Three, Equation Fifteen, page seven of the second arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Stephan Mertens posed the periodic-grid conjecture. The Trureturing development proves its one-dimensional range-two specialization for every cycle length at least seven, including both parities. The corresponding permanent Lean4Human record covers that specialization.",
+    "revision": "70c59e57fc5bce7dc7e5b309c39e419c40d1c46b",
+    "sha256": "7eee5ec6eb55bc933d141086d5f01b62c0c4710c78734723177e4926ce4292f5"
+  },
+  "source_digest": "7eee5ec6eb55bc933d141086d5f01b62c0c4710c78734723177e4926ce4292f5",
+  "sources": {
+    "README.md": {
+      "sha256": "7eee5ec6eb55bc933d141086d5f01b62c0c4710c78734723177e4926ce4292f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d r : ℕ, 1 ≤ d → 1 ≤ r → (1 < r ∨ 1 < d) →\n    ∃ (q c C : ℝ) (L : ℕ),\n      0 < q ∧ q < 1 ∧ 0 < c ∧ 0 < C ∧ 2 * r + 1 ≤ L ∧\n        ∀ side : Fin d → ℕ, (∀ i, L ≤ side i) →\n          let Vertex : Type := (i : Fin d) → Fin (side i)\n          let adjacent : Vertex → Vertex → Prop := fun v w =>\n            v ≠ w ∧ ∀ i : Fin d,\n              let gap := max (v i).val (w i).val - min (v i).val (w i).val\n              min gap (side i - gap) ≤ r\n          let degree : ℕ := (2 * r + 1) ^ d - 1\n          let Neighbor : Vertex → Type := fun v => {w : Vertex // adjacent v w}\n          let Profile : Type := (v : Vertex) → (Neighbor v ≃ Fin degree)\n          let prefers : Profile → (Vertex → Vertex) → Vertex → Vertex → Prop :=\n            fun ranking partner v w =>\n              ∃ hw : adjacent v w,\n                partner v = v ∨\n                  ∃ hp : adjacent v (partner v),\n                    (ranking v ⟨w, hw⟩).val < (ranking v ⟨partner v, hp⟩).val\n          let solvable : Profile → Prop := fun ranking =>\n            ∃ partner : Vertex → Vertex,\n              Function.Involutive partner ∧\n                (∀ v, partner v = v ∨ adjacent v (partner v)) ∧\n                (∀ v w, partner v ≠ w →\n                  ¬ (prefers ranking partner v w ∧ prefers ranking partner w v))\n          let n : ℕ := Finset.prod (Finset.univ : Finset (Fin d)) side\n          let p : ℝ := (Nat.card {ranking : Profile // solvable ranking} : ℝ) /\n            (Nat.factorial degree : ℝ) ^ n\n          c * q ^ n ≤ p ∧ p ≤ C * q ^ n\n",
+    "state": "preparing",
+    "target_digest": "b010215bec3dca06505c119ca679f1f945caa924e85e5dd4ef48f572179c04ea"
+  },
+  "target_id": "proposition"
+}
